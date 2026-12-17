@@ -232,7 +232,7 @@ export default function FormKontak() {
       </button>
 
       <p className="text-sm leading-6 text-slate-500 dark:text-gray-400">
-        Form ini belum tersambung ke layanan pengiriman pesan.
+        Form ini belum mengirim pesan. Untuk menyapa saya, tulis pesan di halaman Buku Tamu.
       </p>
       {berhasil && (
         <p

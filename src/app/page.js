@@ -5,7 +5,7 @@ import SkillCard from "@/components/SkillCard";
 import { buttonVariants } from "@/components/ui/button";
 import { proyek } from "@/data/proyek";
 import { keahlian } from "@/data/keahlian";
-import { supabase } from "@/supabase";
+import { supabase } from "@/lib/supabase";
   
 export default async function Home() {
   const { data: skills } = await supabase
