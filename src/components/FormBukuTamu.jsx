@@ -2,10 +2,23 @@
 
 import { useActionState } from "react";
 import { kirimpesan } from "@/app/action";
+import TombolKirim from "./TombolKirim";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { Toast } from "@/components/ui/sonner"
+
+async function kirimDanBeriTahu(stateSebelum, fromData) {
+    const hasil = await kirimpesan(stateSebelum, fromData);
+
+    if (hasil.berhasil) {
+        toast.success(hasil.berhasil);
+    }
+
+    return hasil;
+    
+}
 
 export default function FormBukuTamu() {
     const [state, formAction] = useActionState(kirimpesan, {});
