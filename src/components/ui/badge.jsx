@@ -1,4 +1,4 @@
-import { mergeProps } from "@base-ui/react/merge-props"
+gimport { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 import { cva } from "class-variance-authority";
 import { cn } from "cn"
@@ -23,7 +23,7 @@ const badgeVariants = cva(
         javascript: "bg-yellow-100 text-yellow-800 dark:bg-yellow-950 dark:text-yellow-200",
         codepen: "bg-pink-100 text-pink-800 dark:bg-pink-950 dark:text-pink-200",
         responsive: "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200",
-        nextjs: "bg-zinc-200 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100",
+        nextjs: "bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-200",
       },
     },
     defaultVariants: {

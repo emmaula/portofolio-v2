@@ -4,14 +4,17 @@ import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { proyek } from "@/data/proyek";
+import { ambilProyekDenganSlug } from "@/lib/proyek";
 
 export function generateStaticParams() {
   return proyek.map((item) => ({ slug: item.slug }));
 }
 
+export const dynamicParams = true;
+
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const item = proyek.find((project) => project.slug === slug);
+  const item = await ambilProyekDenganSlug(slug);
 
   if (!item) {
     return { title: "Proyek tidak ditemukan" };
@@ -21,7 +24,7 @@ export async function generateMetadata({ params }) {
 
 export default async function DetailProyek({ params }) {
   const { slug } = await params;
-  const item = proyek.find((project) => project.slug === slug);
+  const item = await ambilProyekDenganSlug(slug);
 
   if (!item) {
     notFound();

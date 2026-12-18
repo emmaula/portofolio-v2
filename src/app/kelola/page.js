@@ -47,7 +47,7 @@ export default async function Kelola() {
         const hasilTanpaSematan = await supabaseAdmin
             .from("buku_tamu")
             .select("*")
-            .order("create_at", { ascending: false });
+            .order("created_at", { ascending: false });
 
         if (hasilTanpaSematan.error) {
             throw new Error(
@@ -59,10 +59,16 @@ export default async function Kelola() {
         fiturSematanTersedia = false;
     }
 
-    const { data: daftarProyek } = await supabaseAdmin
+    const hasilDaftarProyek = await supabaseAdmin
         .from("projects")
         .select("*")
         .order("created_at", { ascending: false });
+
+    if (hasilDaftarProyek.error) {
+        throw new Error(`Gagal memuat proyek: ${hasilDaftarProyek.error.message}`);
+    }
+
+    const daftarProyek = hasilDaftarProyek.data;
 
     return (
         <main className="mx-auto w-full max-w-3xl px-4 py-10">
@@ -77,7 +83,7 @@ export default async function Kelola() {
 
             <div className="mt-8 flex items-center justify-between">
                 <h2 className="text-2xl font-bold text-primary">Proyek</h2>
-                <Link href="/kelola/proyek/baru" className={buttonVariants()}>
+                <Link href="/kelola/baru" className={buttonVariants()}>
                     Tambah Proyek
                 </Link>
             </div>
@@ -91,7 +97,7 @@ export default async function Kelola() {
                             </CardDescription>
                         </CardHeader>
                         <CardContent className="flex gap-2">
-                            <Link href={`/kelola/proyek/${item.id}`} className={buttonVariants({ variant: "outline", size: "sm" })}> Ubah</Link>
+                            <Link href={`/kelola/${item.id}`} className={buttonVariants({ variant: "outline", size: "sm" })}> Ubah</Link>
                             <KonfirmasiHapus
                             id={item.id}
                             aksi={hapusProyek}

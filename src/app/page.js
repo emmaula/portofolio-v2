@@ -3,8 +3,8 @@ import Hero from "@/components/Hero";
 import ProyekCard from "@/components/ProyekCard";
 import SkillCard from "@/components/SkillCard";
 import { buttonVariants } from "@/components/ui/button";
-import { proyek } from "@/data/proyek";
 import { keahlian } from "@/data/keahlian";
+import { ambilProyek } from "@/lib/proyek";
 import { supabase } from "@/lib/supabase";
   
 export default async function Home() {
@@ -12,11 +12,7 @@ export default async function Home() {
     .from("skills")
     .select("*")
     .order("id");
-  const { data: proyekTerbaru } = await supabase
-    .from("projects")
-    .select("*")
-    .order("created_at", { ascending: false })
-    .limit(3);
+  const proyekTerbaru = (await ambilProyek()).slice(0, 3);
 
   return (
     <main className="mx-auto w-full max-w-6xl space-y-12 px-5 py-12 md:px-8 md:py-16">
@@ -56,7 +52,7 @@ export default async function Home() {
           </div>
         </div>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {proyek.slice(0, 3).map((item) => (
+          {proyekTerbaru.map((item) => (
             <ProyekCard key={item.slug} proyek={item} />
           ))}
         </div>
